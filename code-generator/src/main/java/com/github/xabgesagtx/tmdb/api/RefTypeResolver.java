@@ -1,6 +1,5 @@
 package com.github.xabgesagtx.tmdb.api;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.xabgesagtx.tmdb.api.external.ComplexTypeSpec;
 import com.github.xabgesagtx.tmdb.api.external.SchemaSpec;
 import lombok.Getter;

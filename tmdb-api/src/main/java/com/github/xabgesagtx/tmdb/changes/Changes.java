@@ -1,12 +1,13 @@
 
 package com.github.xabgesagtx.tmdb.changes;
 
+import com.github.xabgesagtx.tmdb.http.RestClient;
+import com.github.xabgesagtx.tmdb.http.exceptions.TmdbApiException;
+import tools.jackson.core.type.TypeReference;
+
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.github.xabgesagtx.tmdb.http.RestClient;
-import com.github.xabgesagtx.tmdb.http.exceptions.TmdbApiException;
 
 public class Changes {
 

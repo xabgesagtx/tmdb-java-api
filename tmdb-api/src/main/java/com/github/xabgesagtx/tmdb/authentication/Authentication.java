@@ -1,11 +1,12 @@
 
 package com.github.xabgesagtx.tmdb.authentication;
 
-import java.util.Collections;
-import java.util.Map;
-import com.fasterxml.jackson.core.type.TypeReference;
 import com.github.xabgesagtx.tmdb.http.RestClient;
 import com.github.xabgesagtx.tmdb.http.exceptions.TmdbApiException;
+import tools.jackson.core.type.TypeReference;
+
+import java.util.Collections;
+import java.util.Map;
 
 public class Authentication {
 

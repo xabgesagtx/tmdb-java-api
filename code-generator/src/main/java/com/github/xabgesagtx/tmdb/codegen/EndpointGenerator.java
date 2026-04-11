@@ -1,11 +1,11 @@
 package com.github.xabgesagtx.tmdb.codegen;
 
-import com.fasterxml.jackson.core.type.TypeReference;
 import com.github.xabgesagtx.tmdb.codegen.model.*;
 import com.github.xabgesagtx.tmdb.http.exceptions.TmdbApiException;
 import com.google.common.base.CaseFormat;
 import com.sun.codemodel.*;
 import org.apache.commons.lang3.tuple.Pair;
+import tools.jackson.core.type.TypeReference;
 
 import java.util.*;
 import java.util.function.Function;

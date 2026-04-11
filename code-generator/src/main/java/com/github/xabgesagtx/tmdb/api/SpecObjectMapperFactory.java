@@ -1,19 +1,19 @@
 package com.github.xabgesagtx.tmdb.api;
 
+
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.core.PrettyPrinter;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.PropertyNamingStrategy;
-import com.fasterxml.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.PropertyNamingStrategies;
+import tools.jackson.databind.json.JsonMapper;
 
 class SpecObjectMapperFactory {
 
-    ObjectMapper create() {
+    JsonMapper create() {
         return JsonMapper.builder()
                 .enable(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
-                .propertyNamingStrategy(PropertyNamingStrategy.SNAKE_CASE)
-                .serializationInclusion(JsonInclude.Include.NON_EMPTY)
+                .propertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE)
+                .changeDefaultPropertyInclusion(incl -> incl.withContentInclusion(JsonInclude.Include.NON_EMPTY)
+                        .withValueInclusion(JsonInclude.Include.NON_EMPTY))
                 .build();
     }
 }

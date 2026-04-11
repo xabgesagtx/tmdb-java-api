@@ -1,12 +1,13 @@
 
 package com.github.xabgesagtx.tmdb.configuration;
 
+import com.github.xabgesagtx.tmdb.http.RestClient;
+import com.github.xabgesagtx.tmdb.http.exceptions.TmdbApiException;
+import tools.jackson.core.type.TypeReference;
+
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.github.xabgesagtx.tmdb.http.RestClient;
-import com.github.xabgesagtx.tmdb.http.exceptions.TmdbApiException;
 
 public class Configuration {
 

@@ -1,12 +1,13 @@
 
 package com.github.xabgesagtx.tmdb.find;
 
-import java.util.HashMap;
-import java.util.Map;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.core.type.TypeReference;
 import com.github.xabgesagtx.tmdb.http.RestClient;
 import com.github.xabgesagtx.tmdb.http.exceptions.TmdbApiException;
+import tools.jackson.core.type.TypeReference;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class Find {
 

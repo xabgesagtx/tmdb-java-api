@@ -1,30 +1,28 @@
 package com.github.xabgesagtx.tmdb.api;
 
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.github.xabgesagtx.tmdb.api.SpecObjectMapperFactory;
 import com.github.xabgesagtx.tmdb.api.external.ComplexTypeSpec;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonParser;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.ValueDeserializer;
+import tools.jackson.databind.json.JsonMapper;
 
-import java.io.IOException;
+public class ComplexTypeSpecDeserializer extends ValueDeserializer<ComplexTypeSpec> {
 
-public class ComplexTypeSpecDeserializer extends JsonDeserializer<ComplexTypeSpec> {
-
-    // TODO: Check if there is a way around this
-    private final ObjectMapper objectMapper;
+    private final JsonMapper jsonMapper;
 
     public ComplexTypeSpecDeserializer() {
-        objectMapper = new SpecObjectMapperFactory().create();
+        jsonMapper = new SpecObjectMapperFactory().create();
     }
 
     @Override
-    public ComplexTypeSpec deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException {
+    public ComplexTypeSpec deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) throws JacksonException {
         String specJson = jsonParser.getValueAsString();
         if (specJson == null || specJson.isBlank()) {
             return null;
         } else {
-            return objectMapper.readValue(specJson, ComplexTypeSpec.class);
+            return jsonMapper.readValue(specJson, ComplexTypeSpec.class);
         }
     }
+
 }

@@ -1,7 +1,7 @@
 package com.github.xabgesagtx.tmdb.json;
 
-import com.fasterxml.jackson.core.type.TypeReference;
 import lombok.RequiredArgsConstructor;
+import tools.jackson.core.type.TypeReference;
 
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;

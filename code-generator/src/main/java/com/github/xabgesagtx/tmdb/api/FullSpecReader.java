@@ -1,22 +1,21 @@
 package com.github.xabgesagtx.tmdb.api;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.module.SimpleModule;
 import com.github.xabgesagtx.tmdb.api.external.ApiSpec;
 import com.github.xabgesagtx.tmdb.api.external.ComplexTypeSpec;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.module.SimpleModule;
 
 import java.io.File;
 import java.io.IOException;
 
 public class FullSpecReader {
 
-    private final ObjectMapper mapper;
+    private final JsonMapper mapper;
 
     public FullSpecReader() {
         SimpleModule simpleModule = new SimpleModule();
         simpleModule.addDeserializer(ComplexTypeSpec.class, new ComplexTypeSpecDeserializer());
-        mapper = new ObjectMapper().registerModule(simpleModule);
-//        mapper = new ObjectMapper();
+        mapper = JsonMapper.builder().findAndAddModules().addModule(simpleModule).build();
     }
 
     public ApiSpec read(File file) throws IOException {

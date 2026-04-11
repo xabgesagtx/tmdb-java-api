@@ -1,20 +1,19 @@
 package com.github.xabgesagtx.tmdb.json;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.PropertyNamingStrategy;
-import com.fasterxml.jackson.databind.json.JsonMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.PropertyNamingStrategies;
+import tools.jackson.databind.json.JsonMapper;
 
 public class JacksonJsonTransformer implements JsonTransformer {
 
-    private final ObjectMapper mapper;
+    private final JsonMapper mapper;
 
     public JacksonJsonTransformer() {
         mapper = JsonMapper.builder()
-                .propertyNamingStrategy(PropertyNamingStrategy.SNAKE_CASE)
-                .addModule(new JavaTimeModule())
+                .findAndAddModules()
+                .propertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE)
                 .build();
     }
 
@@ -22,7 +21,7 @@ public class JacksonJsonTransformer implements JsonTransformer {
     public <T> T readValue(String body, TypeReference<T> typeReference) throws JsonTransformingException {
         try {
             return mapper.readValue(body, typeReference);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new JsonTransformingException("Failed to read body", e);
         }
     }
@@ -31,7 +30,7 @@ public class JacksonJsonTransformer implements JsonTransformer {
     public String writeAsString(Object object) throws JsonTransformingException {
         try {
             return mapper.writeValueAsString(object);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new JsonTransformingException("Failed to read body", e);
         }
     }

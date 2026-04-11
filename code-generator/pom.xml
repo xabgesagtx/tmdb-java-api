@@ -8,7 +8,7 @@
     <properties>
         <codemodel.version>4.0.6</codemodel.version>
         <guava.version>33.5.0-jre</guava.version>
-        <jsoup.version>1.21.2</jsoup.version>
+        <jsoup.version>1.22.1</jsoup.version>
     </properties>
     <parent>
         <groupId>com.github.xabgesagtx</groupId>
@@ -27,12 +27,8 @@
             <artifactId>lombok</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
+            <groupId>tools.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.fasterxml.jackson.datatype</groupId>
-            <artifactId>jackson-datatype-jsr310</artifactId>
         </dependency>
         <dependency>
             <groupId>com.google.guava</groupId>

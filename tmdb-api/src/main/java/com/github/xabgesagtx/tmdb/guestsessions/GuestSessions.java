@@ -1,13 +1,14 @@
 
 package com.github.xabgesagtx.tmdb.guestsessions;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.github.xabgesagtx.tmdb.http.RestClient;
+import com.github.xabgesagtx.tmdb.http.exceptions.TmdbApiException;
+import tools.jackson.core.type.TypeReference;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.github.xabgesagtx.tmdb.http.RestClient;
-import com.github.xabgesagtx.tmdb.http.exceptions.TmdbApiException;
 
 public class GuestSessions {
 
